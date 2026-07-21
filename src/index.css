@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F5EFE4;
+  --color-warm-surface: #FFF8EE;
+  --color-stone: #D8C3A5;
+  --color-gold: #C8A96A;
+  --color-bronze: #8A6A3E;
+  --color-ink: #17130F;
+  --color-muted-brown: #6F6558;
+  
+  --font-sans: "Inter", "sans-serif";
+  --font-serif: "Cormorant Garamond", "serif";
+}
+
+@utility gsap-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* ─── Custom Scrollbar — Refined Champagne Gold ───────────────────────────── */
+/* Webkit (Chrome, Edge, Safari) */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 169, 106, 0.40); /* champagne gold at 40% */
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  transition: background 0.25s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 169, 106, 0.70); /* more opaque on hover */
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(200, 169, 106, 0.45) transparent;
+}
+
+/* ─── Text Selection ───────────────────────────────────────────────────────── */
+::selection {
+  background-color: rgba(200, 169, 106, 0.28); /* champagne gold ~28% */
+  color: #17130F; /* ink — stays readable */
+}
+::-moz-selection {
+  background-color: rgba(200, 169, 106, 0.28);
+  color: #17130F;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  margin: 0;
+}
+
+/* Hide native cursor on desktop — CustomCursor renders a custom one */
+@media (hover: hover) and (pointer: fine) {
+  *, *::before, *::after {
+    cursor: none !important;
+  }
+}
